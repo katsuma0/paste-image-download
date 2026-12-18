@@ -1,4 +1,4 @@
-# Paste Image to Download
+# Paste image to download
 
 Paste (Ctrl/Cmd+V), drop or pick an image and download it as PNG, JPG or WebP. Single static `index.html`, no build step, nothing uploaded.
 

@@ -1,0 +1,63 @@
+/* katsuma.ca theme. Link before any page-specific CSS. */
+:root {
+  --bg: #FFFFFF; --ink: #1A1A1A; --ink-2: #6E6E6E;
+  --rule: #E4E4E4; --link: #1A56A0; --wash: #F5F5F4;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16161D; --ink: #E6E6E4; --ink-2: #9A9A98;
+    --rule: #2B2B2B; --link: #85ACDF; --wash: #1B1B1B;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.page { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+.page.wide { max-width: 64rem; }
+
+h1 { font-size: 1.7rem; font-weight: 700; line-height: 1.25; margin: 0 0 .5rem; }
+h2 {
+  font-size: .8rem; font-weight: 600; letter-spacing: .09em; color: var(--ink-2);
+  border-bottom: 1px solid var(--rule); padding-bottom: .35rem; margin: 2.25rem 0 1rem;
+}
+h3 { font-size: 1rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+p { margin: 0 0 1rem; }
+small, .muted { font-size: .875rem; color: var(--ink-2); }
+code, kbd, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .875em; }
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+header.top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 2.5rem; }
+header.top nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+header.top a[aria-current="page"] { color: var(--ink); }
+
+button {
+  font: inherit; font-size: .9375rem; color: var(--link); background: transparent;
+  border: 1px solid var(--link); border-radius: 8px; padding: 7px 14px; cursor: pointer;
+}
+button.primary { background: var(--link); color: var(--bg); }
+button.quiet { border-color: var(--rule); color: var(--ink-2); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+label { display: block; font-size: .875rem; color: var(--ink-2); }
+input, select, textarea {
+  font: inherit; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--rule); border-radius: 8px; padding: 7px 10px;
+}
+label > input:not([type=checkbox]):not([type=radio]):not([type=range]),
+label > select, label > textarea { display: block; width: 100%; margin-top: .25rem; }
+input[type=range], input[type=checkbox] { accent-color: var(--link); }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .5rem .5rem .5rem 0; border-bottom: 1px solid var(--rule); }
+th { font-size: .8rem; font-weight: 600; color: var(--ink-2); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+footer { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 1rem; font-size: .8125rem; color: var(--ink-2); }
